@@ -5,7 +5,7 @@ class Qwikgit < Formula
   sha256 "28f528c739599c4c100db440b723cde6a1d0a41174812780045ebde4e2cc401c"
   license "MIT"
 
-  depends_on "python@3.14"
+depends_on "python"
 
   def install
 	  libexec.install "qwikgit.sh", "bin", "lib"
