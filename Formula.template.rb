@@ -12,6 +12,13 @@ class Qwikgit < Formula
   def install
     libexec.install "qwikgit.sh", "bin", "lib"
 
+    # Ensure Core scripts are executable
+    (libexec/"qwikgit.sh").chmod 0755
+    (libexec/"bin/git-add-commit-push.sh").chmod 0755
+    (libexec/"bin/git-add-commit-push-tag.sh").chmod 0755
+    (libexec/"bin/git-add-commit-push-tag-release.sh").chmod 0755
+
+
     (bin/"qwikgit").write <<~BASH
       #!/bin/bash
       exec "#{libexec}/qwikgit.sh" "$@"
