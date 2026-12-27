@@ -1,36 +1,61 @@
+
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
-  homepage "https://github.com/andrewalevin/qwikgit"
-  url "https://github.com/andrewalevin/qwikgit/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "28f528c739599c4c100db440b723cde6a1d0a41174812780045ebde4e2cc401c"
+  homepage "https://github.com/andrewalevin/qwikgit-core"
+  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "REPLACE_WITH_SHA256"
+  version "0.1.0"
   license "MIT"
 
-depends_on "python"
+  depends_on "git"
+  depends_on "python"
 
   def install
-	  libexec.install "qwikgit.sh", "bin", "lib"
+    # Install QwikGit Core
+    libexec.install "qwikgit.sh", "bin", "lib"
 
-	  (bin/"qwikgit").write <<~BASH
-		#!/bin/bash
-		exec "#{libexec}/qwikgit.sh" "$@"
-	  BASH
+    # Ensure Core scripts are executable
+    (libexec/"qwikgit.sh").chmod 0755
+    (libexec/"bin/git-add-commit-push.sh").chmod 0755
+    (libexec/"bin/git-add-commit-push-tag.sh").chmod 0755
 
-	  (bin/"12").write <<~BASH
-		#!/bin/bash
-		exec "#{bin}/qwikgit" 12 "$@"
-	  BASH
+    # Main command: qwikgit
+    (bin/"qwikgit").write <<~BASH
+      #!/bin/bash
+      exec "#{libexec}/qwikgit.sh" "$@"
+    BASH
 
-	  (bin/"23").write <<~BASH
-		#!/bin/bash
-		exec "#{bin}/qwikgit" 23 "$@"
-	  BASH
+    # Alias: qw
+    (bin/"qw").write <<~BASH
+      #!/bin/bash
+      exec "#{bin}/qwikgit" "$@"
+    BASH
 
-	    (bin/"qwikgit").chmod 0755
-        (bin/"12").chmod 0755
-        (bin/"23").chmod 0755
-	end
+    # Alias: 12 -> qwikgit commit
+    (bin/"12").write <<~BASH
+      #!/bin/bash
+      exec "#{bin}/qwikgit" commit "$@"
+    BASH
+
+    # Alias: 23 -> qwikgit tag
+    (bin/"23").write <<~BASH
+      #!/bin/bash
+      exec "#{bin}/qwikgit" tag "$@"
+    BASH
+
+    # Set executable permissions
+    %w[qwikgit qw 12 23].each do |command|
+      (bin/command).chmod 0755
+    end
+  end
 
   test do
-    assert_match "QwikGit", shell_output("#{bin}/qwikgit 2>&1", 1)
+    assert_match "QwikGit", shell_output("#{bin}/qwikgit --help")
+    assert_match "QwikGit", shell_output("#{bin}/qw --help")
+
+    assert_predicate bin/"qwikgit", :executable?
+    assert_predicate bin/"qw", :executable?
+    assert_predicate bin/"12", :executable?
+    assert_predicate bin/"23", :executable?
   end
 end

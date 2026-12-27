@@ -1,38 +1,65 @@
-# 🍷 QwikGit — Homebrew Tap 🍺
+# 🍷 QwikGit — Homebrew Tap
 
-Homebrew formula for [QwikGit](https://github.com/andrewalevin/qwikgit), a lightweight Git automation CLI written in Bash.
+Homebrew formula for [QwikGit Core](https://github.com/andrewalevin/qwikgit-core), a lightweight Git automation CLI written in Bash.
+
+This tap installs QwikGit and provides convenient command aliases for everyday Git operations.
 
 ## 📦 Installation
 
+Add the tap:
+
 ```bash
-brew tap andrewalevin/qwikgit
-brew install qwikgit
+brew tap andrewalevin/qwikgit-homebrew \
+  https://github.com/andrewalevin/qwikgit-homebrew
 ```
 
-Or install directly:
+Install QwikGit:
 
 ```bash
-brew install andrewalevin/qwikgit/qwikgit
+brew install qwikgit
 ```
 
 ## 🚀 Usage
 
+QwikGit provides four executable commands:
+
+| Command | Description |
+|---|---|
+| `qwikgit` | Git Add, Commit & Push |
+| `qw` | Alias for `qwikgit` |
+| `12` | Alias for `qwikgit commit` |
+| `23` | Alias for `qwikgit tag` |
+
 ### Git Add, Commit & Push
 
 ```bash
-qwikgit 12
-qwikgit 12 Update README
+qwikgit
+qwikgit "Update README"
+
+qw
+qw "Fix bug"
+
+12
+12 "Add new feature"
 ```
 
-### Git Release
+If no commit message is provided, QwikGit automatically generates one using the current date and time.
+
+### Git Tag & Release
 
 ```bash
-qwikgit 23
+qwikgit tag
+qwikgit tag v0.1.2
+
+23
+23 v0.1.2
 ```
 
-See the [QwikGit repository](https://github.com/andrewalevin/qwikgit) for command documentation and implementation details.
+When no tag is specified, QwikGit automatically detects the project version from `pyproject.toml` and creates the corresponding Git tag.
 
 ## 🔄 Update
+
+Update Homebrew and upgrade QwikGit:
 
 ```bash
 brew update
@@ -41,18 +68,25 @@ brew upgrade qwikgit
 
 ## 🛠 Maintaining This Tap
 
+The Homebrew tap distributes releases published in [QwikGit Core](https://github.com/andrewalevin/qwikgit-core).
+
 To publish a new version:
 
-1. Create a versioned release in the [QwikGit repository](https://github.com/andrewalevin/qwikgit/releases).
-2. Update the version tag in `Formula/qwikgit.rb`.
-3. Calculate the SHA256 checksum of the release archive:
+1. Create and publish a versioned release in [QwikGit Core Releases](https://github.com/andrewalevin/qwikgit-core/releases).
+2. Calculate the SHA256 checksum of the release archive:
 
    ```bash
-   curl -L https://github.com/andrewalevin/qwikgit/archive/refs/tags/v0.1.1.tar.gz | shasum -a 256
+   curl -L --fail --silent --show-error \
+     https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.1.tar.gz \
+     | shasum -a 256
    ```
 
-4. Update the `url` and `sha256` fields in the formula.
-5. Test the formula:
+3. Update `Formula/qwikgit.rb`:
+   - `url` — new Core release archive URL.
+   - `sha256` — calculated checksum.
+   - `version` — new release version.
+
+4. Test the formula:
 
    ```bash
    brew audit --strict --new --formula Formula/qwikgit.rb
@@ -60,16 +94,14 @@ To publish a new version:
    brew test qwikgit
    ```
 
-6. Commit and push the changes to this repository.
+5. Commit and push the changes to this repository.
 
 ## 🔗 Links
 
-- [QwikGit — Source Code](https://github.com/andrewalevin/qwikgit)
-- [QwikGit — Releases](https://github.com/andrewalevin/qwikgit/releases)
+- [QwikGit Core — Source Code](https://github.com/andrewalevin/qwikgit-core)
+- [QwikGit Core — Releases](https://github.com/andrewalevin/qwikgit-core/releases)
 - [Homebrew Formula](Formula/qwikgit.rb)
 
 ## License
 
 MIT
-
-
