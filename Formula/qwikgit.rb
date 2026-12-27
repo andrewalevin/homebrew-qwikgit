@@ -8,15 +8,25 @@ class Qwikgit < Formula
   depends_on "python@3.14"
 
   def install
-    libexec.install "qwikgit.sh", "bin", "lib"
+	  libexec.install "qwikgit.sh", "bin", "lib"
 
-    (bin/"qwikgit").write <<~BASH
-      #!/bin/bash
-      exec "#{libexec}/qwikgit.sh" "$@"
-    BASH
+	  (bin/"qwikgit").write <<~BASH
+		#!/bin/bash
+		exec "#{libexec}/qwikgit.sh" "$@"
+	  BASH
 
-    chmod 0755, bin/"qwikgit"
-  end
+	  (bin/"12").write <<~BASH
+		#!/bin/bash
+		exec "#{bin}/qwikgit" 12 "$@"
+	  BASH
+
+	  (bin/"23").write <<~BASH
+		#!/bin/bash
+		exec "#{bin}/qwikgit" 23 "$@"
+	  BASH
+
+	  chmod 0755, bin/"qwikgit", bin/"12", bin/"23"
+	end
 
   test do
     assert_match "QwikGit", shell_output("#{bin}/qwikgit 2>&1", 1)
