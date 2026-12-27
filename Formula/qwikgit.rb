@@ -1,20 +1,23 @@
+
 class Qwikgit < Formula
-  desc "🍷 Git auto-commit and push with timestamp"
-  homepage "https://github.com/andrewalevin/homebrew-qwikgit"
-  url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/main/scripts/qwikgit.sh"
-  version "1.3.5"  # <- The version is stored ONLY here
-  sha256 "f57b96391476057c0e544c514a8a1d316e21b18322cf4a5a678a0040cfd9dd56"
+  desc "Lightweight Git automation CLI"
+  homepage "https://github.com/andrewalevin/qwikgit"
+  url "https://github.com/andrewalevin/qwikgit/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "REPLACE_WITH_ARCHIVE_SHA256"
+  license "MIT"
+
+  depends_on "bash"
 
   def install
-      puts "🟢 Installing qwikgit.sh script..."
-      bin.install "qwikgit.sh" => "qw"
+    libexec.install "qwikgit.sh", "bin", "lib"
 
-      puts "🟢 Creating symlinks for aliases..."
-      bin.install_symlink "qw" => "12"
+    (bin/"qwikgit").write <<~BASH
+      #!/bin/bash
+      exec "#{libexec}/qwikgit.sh" "$@"
+    BASH
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/qw --version")
+    assert_match "QwikGit", shell_output("#{bin}/qwikgit 2>&1", 1)
   end
 end
-
