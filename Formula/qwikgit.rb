@@ -25,7 +25,9 @@ depends_on "python"
 		exec "#{bin}/qwikgit" 23 "$@"
 	  BASH
 
-	  chmod 0755, bin/"qwikgit", bin/"12", bin/"23"
+	    chmod 0755, bin/"qwikgit"
+        chmod 0755, bin/"12"
+        chmod 0755, bin/"23"
 	end
 
   test do
