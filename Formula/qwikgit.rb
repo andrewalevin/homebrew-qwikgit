@@ -1,12 +1,12 @@
-
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
   homepage "https://github.com/andrewalevin/qwikgit"
   url "https://github.com/andrewalevin/qwikgit/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "REPLACE_WITH_ARCHIVE_SHA256"
+  sha256 "28f528c739599c4c100db440b723cde6a1d0a41174812780045ebde4e2cc401c"
   license "MIT"
 
-  depends_on "bash"
+  depends_on "git"
+  depends_on "python@3.14"
 
   def install
     libexec.install "qwikgit.sh", "bin", "lib"
@@ -15,6 +15,8 @@ class Qwikgit < Formula
       #!/bin/bash
       exec "#{libexec}/qwikgit.sh" "$@"
     BASH
+
+    chmod 0755, bin/"qwikgit"
   end
 
   test do
