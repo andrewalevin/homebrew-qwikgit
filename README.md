@@ -1,66 +1,57 @@
-# 🍷 Qwik Git Formula for Homebrew 🍺
 
-Qwik Git (`qw`) is a convenient tool for automatically committing and pushing changes to Git with a timestamp. It simplifies working with Git, especially for quickly saving changes.
+# QwikGit
 
-## 📦 Installation
+Lightweight Git automation CLI written in Bash.
+
+QwikGit provides simple commands for automating Git commits, pushes and releases.
+
+## Installation
+
+Install using Homebrew:
 
 ```bash
 brew tap andrewalevin/qwikgit
 brew install qwikgit
 ```
 
-## 🚀 Usage
+## Usage
 
-Once installed, you can run Qwikgit using the following commands:
-•	qw: Runs the qwikgit.
-•	12: An alias that also runs the same qwikgit as qw.
+### Commit & Push
 
-
-```bash
-qw                    # Auto-commit with a timestamp
-qw Fix bug            # Commit with a timestamp and a custom message (works without quotes)
-qw -v, --version      # Show version information
-qw -h, --help         # Show help
-```
-
-or 
+Automatically commit and push changes with a timestamp:
 
 ```bash
-12                    # Auto-commit with a timestamp
-12 Fix bug            # Commit with a timestamp and a custom message (works without quotes)
-12 -v, --version      # Show version information
-12 -h, --help         # Show help
+qwikgit 12
 ```
 
-## 🔄 Update
+Use a custom commit message:
+
+```bash
+qwikgit 12 Update README
+```
+
+### Release
+
+Automatically detect the project version, commit changes, create a Git tag and push everything to the remote repository:
+
+```bash
+qwikgit 23
+```
+
+The release tag follows the `vVERSION` format.
+
+## Requirements
+
+- Git
+- Bash
+- Python 3.11+ (for pyproject.toml version detection)
+
+## Updating
 
 ```bash
 brew upgrade qwikgit
 ```
 
-## 🛠 Developer Notes: Publishing a New Version
+## License
 
-### Update the SHA256 checksum of the new script
-
-```bash
-curl -L https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/main/scripts/qwikgit.sh | shasum -a 256
-```
-
-### Update the version in `qwikgit.rb`
-
-Modify the `qwikgit.rb` file to reflect the new version and insert the new SHA256 checksum.
-
-### Rebuild and test
-
-```bash
-brew reinstall --build-from-source qwikgit
-```
-
-### Commit and push changes
-
-```bash
-git add .
-git commit -m "Release new version X.Y.Z"
-git push
-```
-
+MIT
