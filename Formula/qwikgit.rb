@@ -18,6 +18,7 @@ class Qwikgit < Formula
     (libexec/"qwikgit.sh").chmod 0755
     (libexec/"bin/git-add-commit-push.sh").chmod 0755
     (libexec/"bin/git-add-commit-push-tag.sh").chmod 0755
+    (libexec/"bin/git-add-commit-push-tag-release.sh").chmod 0755
 
     # Main command: qwikgit
     (bin/"qwikgit").write <<~BASH
