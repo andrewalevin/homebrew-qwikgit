@@ -10,7 +10,19 @@ class Qwikgit < Formula
   depends_on "python"
 
   def install
-    libexec.install "qwikgit.sh", "bin", "lib"
+    libexec.install "qwikgit.sh"
+    libexec.install "bin"
+    libexec.install "lib"
+
+    %w[
+      git-add-commit-push.sh
+      git-add-commit-push-tag.sh
+      git-add-commit-push-tag-release.sh
+    ].each do |script|
+      path = libexec/"bin"/script
+      raise "Missing required script: #{script}" unless path.file?
+      path.chmod 0755
+    end
 
     # Ensure Core scripts are executable
     # ADD 🟢️
