@@ -13,6 +13,7 @@ class Qwikgit < Formula
     libexec.install "qwikgit.sh", "bin", "lib"
 
     # Ensure Core scripts are executable
+    # ADD 🟢️
     (libexec/"qwikgit.sh").chmod 0755
     (libexec/"bin/git-add-commit-push.sh").chmod 0755
     (libexec/"bin/git-add-commit-push-tag.sh").chmod 0755
