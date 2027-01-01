@@ -2,22 +2,31 @@
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
   homepage "https://github.com/andrewalevin/qwikgit-core"
-  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.22.tar.gz"
-  sha256 "5b051631149df2fc91a8193b1f0642a27c4c4a6f52919d6a0f0dbf8d78d438eb"
-  version "0.1.22"
+  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.59.tar.gz"
+  sha256 "c9c407d5fc6967ba6016809fefce6ddddd1d43662d333f82d658f98431954825"
+  version "0.1.59"
   license "MIT"
 
   depends_on "python"
 
   def install
-    libexec.install "qwikgit.sh", "bin", "lib"
+    libexec.install "qwikgit.sh"
+    libexec.install "bin"
+    libexec.install "lib"
+
+    %w[
+      command-commit.sh
+      command-release.sh
+      command-tag.sh
+    ].each do |script|
+      path = libexec/"bin"/script
+      raise "Missing required script: #{script}" unless path.file?
+      path.chmod 0755
+    end
 
     # Ensure Core scripts are executable
     # ADD 🟢️
     (libexec/"qwikgit.sh").chmod 0755
-    (libexec/"bin/git-add-commit-push.sh").chmod 0755
-    (libexec/"bin/git-add-commit-push-tag.sh").chmod 0755
-    (libexec/"bin/git-add-commit-push-tag-release.sh").chmod 0755
 
 
     (bin/"qwikgit").write <<~BASH
