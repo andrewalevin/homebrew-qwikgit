@@ -8,11 +8,19 @@ class Qwikgit < Formula
 
   depends_on "python"
 
+  resource "setup" do
+    url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/main/Formula/setup.sh"
+    sha256 "@SETUP_SHA256@"
+  end
+
   def install
     libexec.install "qwikgit.sh"
     libexec.install "bin"
     libexec.install "lib"
-    libexec.install "Formula/setup.sh"
+
+    resource("setup").stage do
+      libexec.install "setup.sh"
+    end
 
     %w[
       command-commit.sh
