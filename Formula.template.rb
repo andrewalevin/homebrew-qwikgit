@@ -9,7 +9,7 @@ class Qwikgit < Formula
   depends_on "python"
 
   resource "setup" do
-    url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/main/Formula/setup.sh"
+    url "@SETUP_URL@"
     sha256 "@SETUP_SHA256@"
   end
 
