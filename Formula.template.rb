@@ -1,4 +1,3 @@
-
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
   homepage "https://github.com/andrewalevin/qwikgit-core"
@@ -13,6 +12,7 @@ class Qwikgit < Formula
     libexec.install "qwikgit.sh"
     libexec.install "bin"
     libexec.install "lib"
+    libexec.install "Formula/setup.sh"
 
     %w[
       command-commit.sh
@@ -24,28 +24,28 @@ class Qwikgit < Formula
       path.chmod 0755
     end
 
-    # Ensure Core scripts are executable
-    # ADD 🟢️
     (libexec/"qwikgit.sh").chmod 0755
-
+    (libexec/"setup.sh").chmod 0755
 
     (bin/"qwikgit").write <<~BASH
       #!/bin/bash
       exec "#{libexec}/qwikgit.sh" "$@"
     BASH
 
-    (bin/"12").write <<~BASH
+    (bin/"qw").write <<~BASH
       #!/bin/bash
-      exec "#{bin}/qwikgit" 12 "$@"
+      exec "#{bin}/qwikgit" "$@"
     BASH
 
-    (bin/"23").write <<~BASH
+    (bin/"qwikgit-setup").write <<~BASH
       #!/bin/bash
-      exec "#{bin}/qwikgit" 23 "$@"
+      exec "#{libexec}/setup.sh" "$@"
     BASH
   end
 
   test do
     assert_match "QwikGit", shell_output("#{bin}/qwikgit 2>&1", 1)
+    assert_predicate bin/"qw", :executable?
+    assert_predicate bin/"qwikgit-setup", :executable?
   end
 end
