@@ -1,18 +1,26 @@
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
   homepage "https://github.com/andrewalevin/qwikgit-core"
-  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.60.tar.gz"
-  sha256 "900599e9fe9aa9fbe3a288b1b33c1fce53a19360c2643e6cef89c5adff380d9e"
-  version "0.1.60"
+  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.62.tar.gz"
+  sha256 "87cf5b422201b9d316dd309b8f1e0a52b1b61a91d37308e77f13eaf350ef7462"
+  version "0.1.62"
   license "MIT"
 
   depends_on "python"
+
+  resource "setup" do
+    url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/d9f1ed0f09ceecb6a9fc26709e01d0e6ba04e0cf/Formula/setup.sh"
+    sha256 "c84deee70623346aeefca429b5b517726edbc095263f3d046e57c91ca303b46a"
+  end
 
   def install
     libexec.install "qwikgit.sh"
     libexec.install "bin"
     libexec.install "lib"
-    libexec.install "Formula/setup.sh"
+
+    resource("setup").stage do
+      libexec.install "setup.sh"
+    end
 
     %w[
       command-commit.sh
