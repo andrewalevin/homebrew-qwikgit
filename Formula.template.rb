@@ -27,9 +27,6 @@ class Qwikgit < Formula
     # Ensure Core scripts are executable
     # ADD 🟢️
     (libexec/"qwikgit.sh").chmod 0755
-    (libexec/"bin/git-add-commit-push.sh").chmod 0755
-    (libexec/"bin/git-add-commit-push-tag.sh").chmod 0755
-    (libexec/"bin/git-add-commit-push-tag-release.sh").chmod 0755
 
 
     (bin/"qwikgit").write <<~BASH
