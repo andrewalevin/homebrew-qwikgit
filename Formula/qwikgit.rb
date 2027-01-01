@@ -1,15 +1,15 @@
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
   homepage "https://github.com/andrewalevin/qwikgit-core"
-  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.64.tar.gz"
-  sha256 "8738af8850e0d2e35beac99ffd8f1172ab4a3fdf9b72e165d8fc8e935297886a"
-  version "0.1.64"
+  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.65.tar.gz"
+  sha256 "12702311581774666f334abe9852fd836abfcf55040a11e2e9ab6e000a9dbc2a"
+  version "0.1.65"
   license "MIT"
 
   depends_on "python"
 
   resource "setup" do
-    url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/6933da97ba4c4194227010322d323f7bea2045ca/Formula/magic-setup.sh"
+    url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/5a371520b1feddee5d96b8b05256c93aba2f19de/Formula/magic-setup.sh"
     sha256 "c84deee70623346aeefca429b5b517726edbc095263f3d046e57c91ca303b46a"
   end
 
