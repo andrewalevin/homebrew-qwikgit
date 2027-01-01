@@ -19,7 +19,7 @@ class Qwikgit < Formula
     libexec.install "lib"
 
     resource("setup").stage do
-      libexec.install "setup.sh"
+      libexec.install "magic-setup.sh"
     end
 
     %w[
@@ -33,7 +33,7 @@ class Qwikgit < Formula
     end
 
     (libexec/"qwikgit.sh").chmod 0755
-    (libexec/"setup.sh").chmod 0755
+    (libexec/"magic-setup.sh").chmod 0755
 
     (bin/"qwikgit").write <<~BASH
       #!/bin/bash
@@ -45,15 +45,25 @@ class Qwikgit < Formula
       exec "#{bin}/qwikgit" "$@"
     BASH
 
-    (bin/"qwikgit-setup").write <<~BASH
+    (bin/"qwikgit-magic-setup").write <<~BASH
       #!/bin/bash
-      exec "#{libexec}/setup.sh" "$@"
+      exec "#{libexec}/magic-setup.sh" "$@"
     BASH
+  end
+
+  def caveats
+    <<~EOS
+      QwikGit is installed!
+
+      To configure magic commands:
+
+        qwikgit-magic-setup
+    EOS
   end
 
   test do
     assert_match "QwikGit", shell_output("#{bin}/qwikgit 2>&1", 1)
     assert_predicate bin/"qw", :executable?
-    assert_predicate bin/"qwikgit-setup", :executable?
+    assert_predicate bin/"qwikgit-magic-setup", :executable?
   end
 end
