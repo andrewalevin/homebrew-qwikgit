@@ -2,9 +2,9 @@
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
   homepage "https://github.com/andrewalevin/qwikgit-core"
-  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.47.tar.gz"
-  sha256 "2ff72c3278bc47aea4f11a6d89330b75d8c60944716246d48312a3811bfdc7fa"
-  version "0.1.47"
+  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.48.tar.gz"
+  sha256 "7dcef5024e4f1ac77a9a073afb1601029bd61b35365cfccc3c33f0fc7cc3b082"
+  version "0.1.48"
   license "MIT"
 
   depends_on "python"
