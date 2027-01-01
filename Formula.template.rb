@@ -15,9 +15,9 @@ class Qwikgit < Formula
     libexec.install "lib"
 
     %w[
-      git-add-commit-push.sh
-      git-add-commit-push-tag.sh
-      git-add-commit-push-tag-release.sh
+      command-commit.sh
+      command-release.sh
+      command-tag.sh
     ].each do |script|
       path = libexec/"bin"/script
       raise "Missing required script: #{script}" unless path.file?
