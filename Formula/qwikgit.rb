@@ -1,16 +1,16 @@
 class Qwikgit < Formula
   desc "Lightweight Git automation CLI"
   homepage "https://github.com/andrewalevin/qwikgit-core"
-  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.65.tar.gz"
-  sha256 "12702311581774666f334abe9852fd836abfcf55040a11e2e9ab6e000a9dbc2a"
-  version "0.1.65"
+  url "https://github.com/andrewalevin/qwikgit-core/archive/refs/tags/v0.1.66.tar.gz"
+  sha256 "2a49137530bb0df87cc0b954a806205f8c64a5e5225e8158239789a246398e9e"
+  version "0.1.66"
   license "MIT"
 
   depends_on "python"
 
   resource "setup" do
-    url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/5a371520b1feddee5d96b8b05256c93aba2f19de/Formula/magic-setup.sh"
-    sha256 "c84deee70623346aeefca429b5b517726edbc095263f3d046e57c91ca303b46a"
+    url "https://raw.githubusercontent.com/andrewalevin/homebrew-qwikgit/71a35b7845e474fa0d816d4b5901a086993b9e18/Formula/magic-setup.sh"
+    sha256 "374fc482ef2fea7ff3e542cd8a763df6995c797e1dff3d8bbd0ee5248e1699d6"
   end
 
   def install
@@ -26,6 +26,7 @@ class Qwikgit < Formula
       command-commit.sh
       command-release.sh
       command-tag.sh
+      command-pull.sh
     ].each do |script|
       path = libexec/"bin"/script
       raise "Missing required script: #{script}" unless path.file?
