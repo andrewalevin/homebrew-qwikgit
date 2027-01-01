@@ -62,11 +62,13 @@ case "$OPTION" in
     select_command commit 12
     select_command tag 23
     select_command release 34
+    select_command pull 98
     ;;
   2)
     select_command commit 12
     select_command tag 23
     select_command release 34
+    select_command pull 98
     ;;
   3)
     printf '\nℹ️ Magic commands skipped.\n'
